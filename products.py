@@ -47,7 +47,7 @@ def getAllProduct(db: Session = Depends(get_db)):
     products = db.query(models.Product).all()
     return products
 
-@router.get("{id}", response_model=ProductResponse)
-def getproduct(id: int, db: Session = Depends(get_db)):
-    getproducts = db.query(Product).filter(Product.id == id).first()
-    return getproducts
+# @router.get("{id}", response_model=ProductResponse)
+# def getproduct(id: int, db: Session = Depends(get_db)):
+#     getproducts = db.query(Product).filter(Product.id == id).first()
+#     return getproducts
