@@ -3,6 +3,10 @@ from fastapi import APIRouter,Depends, HTTPException, status
 import models, schemas
 from sqlalchemy.orm import Session
 from db.database import get_db
+from models import Product
+from schemas import ProductResponse
+
+
 
 router = APIRouter()
 
@@ -42,3 +46,8 @@ def get_products(
 def getAllProduct(db: Session = Depends(get_db)):
     products = db.query(models.Product).all()
     return products
+
+@router.get("{id}", response_model=ProductResponse)
+def getproduct(id: int, db: Session = Depends(get_db)):
+    getproducts = db.query(Product).filter(Product.id == id).first()
+    return getproducts

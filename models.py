@@ -1,6 +1,8 @@
 from sqlalchemy import Column, Integer, String, ForeignKey
 from db.database import Base
 from sqlalchemy.orm import relationship
+
+
 class Product(Base):
     __tablename__ = "products"
 
