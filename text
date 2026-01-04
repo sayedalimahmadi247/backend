@@ -1,0 +1,14 @@
+new_products = []
+    for p in products:
+        new_p = models.Product(
+            name=p.name,
+            price=p.price,
+            description=p.description
+        )
+        db.add(new_p)
+        new_products.append(new_p)
+
+    db.commit() 
+    for np in new_products:
+        db.refresh(np) 
+    return new_products
