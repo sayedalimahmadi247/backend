@@ -5,6 +5,7 @@ from auth import authentication
 import products
 import loginSignup
 from fastapi.middleware.cors import CORSMiddleware
+from forgotPassword import forgatpassword
 
 
 
@@ -14,6 +15,7 @@ app = FastAPI()
 app.include_router(authentication.router)
 app.include_router(products.router)
 app.include_router(loginSignup.router)
+app.include_router(forgatpassword.router)
 
 
 origins = [
